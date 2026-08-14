@@ -1,0 +1,426 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  background: #f5f6f8;
+  color: #1f2430;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: #1f2430;
+  color: #fff;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.navbar-links,
+.navbar-auth {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.navbar a {
+  color: #d7d9e0;
+}
+
+.navbar a.active,
+.navbar a:hover {
+  color: #fff;
+}
+
+.navbar-auth button {
+  background: transparent;
+  border: 1px solid #666;
+  color: #fff;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.navbar-user {
+  color: #9fe3a8;
+}
+
+/* Generic page */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-loading {
+  padding: 48px;
+  text-align: center;
+}
+
+/* Auth forms */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+}
+
+.auth-form {
+  background: #fff;
+  border-radius: 8px;
+  padding: 32px;
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: #444;
+}
+
+.auth-form input,
+.admin-bike-form input,
+.admin-bike-form select {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.auth-form button,
+.upcoming-actions button,
+.admin-form-actions button,
+.booking-table button {
+  cursor: pointer;
+  background: #2f6fed;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+.auth-hint {
+  font-size: 12px;
+  color: #888;
+}
+
+.form-error {
+  color: #c0392b;
+  font-size: 14px;
+}
+
+/* Search bar */
+.search-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.search-bar input,
+.search-bar select {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.search-bar button {
+  background: #2f6fed;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+/* Bike grid & card */
+.bike-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.bike-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: block;
+  color: inherit;
+}
+
+.bike-card-image {
+  position: relative;
+  height: 150px;
+  background: #e5e7eb;
+}
+
+.bike-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bike-card-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.bike-card-body {
+  padding: 12px 16px;
+}
+
+.bike-card-meta {
+  color: #666;
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+.bike-card-price {
+  font-weight: 600;
+}
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.badge-available {
+  background: #2ecc71;
+}
+
+.badge-booked {
+  background: #e74c3c;
+}
+
+.badge-maintenance {
+  background: #f39c12;
+}
+
+/* Bike details */
+.bike-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.bike-details-image img {
+  width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.price-breakdown {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.price-breakdown input {
+  width: 80px;
+  margin-left: 8px;
+  padding: 4px 8px;
+}
+
+.total-price {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.bike-details button {
+  background: #2f6fed;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.bike-details button:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .bike-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Booking confirmation */
+.booking-confirmation {
+  align-items: center;
+  text-align: center;
+}
+
+.qr-code-display {
+  background: #fff;
+  padding: 24px;
+  border-radius: 8px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.qr-code-caption {
+  font-weight: 600;
+}
+
+.booking-summary {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px 24px;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Tables */
+.booking-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.booking-table th,
+.booking-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.booking-table button {
+  margin-right: 6px;
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+/* Upcoming */
+.upcoming-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.upcoming-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.upcoming-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Admin */
+.admin-bike-form {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.admin-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: #444;
+}
+
+.admin-form-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+}
+
+/* FAQ */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq-item {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.faq-item h3 {
+  margin: 0 0 8px;
+}
+
+.terms-page ol {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px 20px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
