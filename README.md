@@ -217,9 +217,9 @@ npm run dev        # starts SPA on http://localhost:5173
 
 | Name | Role | Contact |
 |---|---|---|
-| _TBD_ | Project Owner / Backend Lead | _add email_ |
-| _TBD_ | Frontend Lead | _add email_ |
-| _TBD_ | QA / Release | _add email_ |
+| John | Project Owner / Backend Lead | john@bikerental.com |
+| David | Frontend Lead | david@bikerental.com |
+| Rahul | QA / Release | rahul.kl@bikerental.com |
 
 > Update this table with the actual team members responsible for this repository.
 
@@ -274,9 +274,9 @@ No third-party/external services (payment gateways, cloud storage, email provide
 
 | Resource | Link |
 |---|---|
-| GitHub Repository | _Not yet published — add repository URL here once created_ |
+| GitHub Repository | https://github.com/mdfaisal-net/project-bike-rental-app |
 | API Documentation | _Not yet published — see [Endpoints / Entry Points](#endpoints--entry-points) above for the current REST contract; consider generating OpenAPI/Swagger docs_ |
-| JIRA Board | _Not yet linked — add project board URL here_ |
+| JIRA Board | https://jiraeu.epam.com/browse/EPMCDMETST-58510 |
 
 ---
 
