@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { bikeService } from "../services/bikeService";
 import type { BikeInput } from "../services/bikeService";
 import { BikeStatus } from "../types";

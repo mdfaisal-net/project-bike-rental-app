@@ -53,3 +53,8 @@ coverage/
 .cache/
 .temp/
 .tmp/
+
+# SDLC pipeline local state
+.sdlc/
+state.yaml
+
