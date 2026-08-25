@@ -9,6 +9,7 @@ import { BookingConfirmationPage } from "./pages/BookingConfirmationPage";
 import { BookingHistoryPage } from "./pages/BookingHistoryPage";
 import { UpcomingBookingsPage } from "./pages/UpcomingBookingsPage";
 import { AdminBikesPage } from "./pages/AdminBikesPage";
+import { AdminStationPage } from "./pages/AdminStationPage";
 import { FaqPage } from "./pages/FaqPage";
 import { TermsPage } from "./pages/TermsPage";
 
@@ -55,6 +56,14 @@ function App() {
             element={
               <ProtectedRoute adminOnly>
                 <AdminBikesPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/station"
+            element={
+              <ProtectedRoute adminOnly>
+                <AdminStationPage />
               </ProtectedRoute>
             }
           />

@@ -15,7 +15,8 @@ export class BookingController {
   };
 
   getById = async (req: AuthenticatedRequest, res: Response) => {
-    const booking = await this.bookingService.getById(Number(req.params.id), req.user!.id);
+    const id = this.bookingService.parseBookingId(req.params.id);
+    const booking = await this.bookingService.getById(id, req.user!.id, req.user!.role);
     res.status(200).json(booking);
   };
 
@@ -30,10 +31,24 @@ export class BookingController {
   };
 
   cancel = async (req: AuthenticatedRequest, res: Response) => {
+    const id = this.bookingService.parseBookingId(req.params.id);
     const booking = await this.bookingService.cancelBooking(
-      Number(req.params.id),
-      req.user!.id
+      id,
+      req.user!.id,
+      req.user!.role
     );
+    res.status(200).json(booking);
+  };
+
+  checkIn = async (req: AuthenticatedRequest, res: Response) => {
+    const id = this.bookingService.parseBookingId(req.params.id);
+    const booking = await this.bookingService.checkIn(id, req.user!.id, req.user!.role);
+    res.status(200).json(booking);
+  };
+
+  checkOut = async (req: AuthenticatedRequest, res: Response) => {
+    const id = this.bookingService.parseBookingId(req.params.id);
+    const booking = await this.bookingService.checkOut(id, req.user!.id, req.user!.role);
     res.status(200).json(booking);
   };
 }

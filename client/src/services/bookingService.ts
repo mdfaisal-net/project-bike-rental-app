@@ -26,4 +26,14 @@ export const bookingService = {
     const { data } = await api.put<Booking>(`/bookings/${id}/cancel`);
     return data;
   },
+
+  async checkIn(id: number): Promise<Booking> {
+    const { data } = await api.put<Booking>(`/bookings/${id}/check-in`);
+    return data;
+  },
+
+  async checkOut(id: number): Promise<Booking> {
+    const { data } = await api.put<Booking>(`/bookings/${id}/check-out`);
+    return data;
+  },
 };

@@ -1,0 +1,22 @@
+jira_key: EPMCDMETST-61530
+branch: feat/EPMCDMETST-61530-pickup-return
+phase: create-pr
+status: waiting_draft_approval
+current_task: null
+notes: Creating GitHub PR. User asked to create PR; commit and push are required.
+approved_to_commit: true
+must_fix:
+  - SR1
+  - SR2
+  - SR3
+  - SR4
+  - SR5
+  - SR6
+pr_url: null
+architecture_choice: A
+artifacts:
+  requirements: docs/sdlc/EPMCDMETST-61530/requirements.md
+  architecture: docs/sdlc/EPMCDMETST-61530/architecture.md
+  design_review: docs/sdlc/EPMCDMETST-61530/design-review.md
+  impl_plan: docs/sdlc/EPMCDMETST-61530/impl-plan.md
+  pr_description: docs/sdlc/EPMCDMETST-61530/pr-description.md

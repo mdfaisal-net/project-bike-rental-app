@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { bookingService } from "../services/bookingService";
+import { bikeDisplayName } from "../types";
 import type { Booking } from "../types";
 
 export function BookingHistoryPage() {
@@ -35,7 +36,7 @@ export function BookingHistoryPage() {
             {bookings.map((b) => (
               <tr key={b.id}>
                 <td>#{b.id}</td>
-                <td>{b.bike.name}</td>
+                <td>{bikeDisplayName(b)}</td>
                 <td>{b.hours}</td>
                 <td>${Number(b.totalPrice).toFixed(2)}</td>
                 <td>{b.status}</td>

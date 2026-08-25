@@ -26,3 +26,8 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
+
+export function getApiErrorMessage(err: unknown, fallback = "Action failed"): string {
+  const axiosErr = err as { response?: { data?: { message?: string } } };
+  return axiosErr?.response?.data?.message || fallback;
+}

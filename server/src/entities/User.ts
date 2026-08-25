@@ -34,4 +34,14 @@ export class User {
 
   @OneToMany(() => Booking, (booking) => booking.user)
   bookings!: Booking[];
+
+  toJSON() {
+    return {
+      id: this.id,
+      name: this.name,
+      email: this.email,
+      role: this.role,
+      createdAt: this.createdAt,
+    };
+  }
 }

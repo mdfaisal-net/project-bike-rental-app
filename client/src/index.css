@@ -301,6 +301,11 @@ a {
   text-align: center;
 }
 
+.booking-confirmation .upcoming-actions {
+  justify-content: center;
+  margin: 8px 0 16px;
+}
+
 .qr-code-display {
   background: #fff;
   padding: 24px;

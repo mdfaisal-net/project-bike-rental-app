@@ -1,7 +1,8 @@
-export enum UserRole {
-  USER = "USER",
-  ADMIN = "ADMIN",
-}
+export const UserRole = {
+  USER: "USER",
+  ADMIN: "ADMIN",
+} as const;
+export type UserRole = (typeof UserRole)[keyof typeof UserRole];
 
 export interface User {
   id: number;
@@ -10,11 +11,12 @@ export interface User {
   role: UserRole;
 }
 
-export enum BikeStatus {
-  AVAILABLE = "AVAILABLE",
-  BOOKED = "BOOKED",
-  MAINTENANCE = "MAINTENANCE",
-}
+export const BikeStatus = {
+  AVAILABLE: "AVAILABLE",
+  BOOKED: "BOOKED",
+  MAINTENANCE: "MAINTENANCE",
+} as const;
+export type BikeStatus = (typeof BikeStatus)[keyof typeof BikeStatus];
 
 export interface Bike {
   id: number;
@@ -29,22 +31,27 @@ export interface Bike {
   createdAt: string;
 }
 
-export enum BookingStatus {
-  UPCOMING = "UPCOMING",
-  ACTIVE = "ACTIVE",
-  COMPLETED = "COMPLETED",
-  CANCELLED = "CANCELLED",
-}
+export const BookingStatus = {
+  UPCOMING: "UPCOMING",
+  ACTIVE: "ACTIVE",
+  COMPLETED: "COMPLETED",
+  CANCELLED: "CANCELLED",
+} as const;
+export type BookingStatus = (typeof BookingStatus)[keyof typeof BookingStatus];
 
 export interface Booking {
   id: number;
   userId: number;
   bikeId: number;
-  bike: Bike;
+  bike?: Bike;
   startTime: string;
   hours: number;
   totalPrice: number;
   status: BookingStatus;
   qrCodeBase64: string | null;
   createdAt: string;
+}
+
+export function bikeDisplayName(booking: Pick<Booking, "bike">): string {
+  return booking.bike?.name ?? "Unknown bike";
 }
