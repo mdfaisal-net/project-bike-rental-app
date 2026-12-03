@@ -36,4 +36,24 @@ export class BookingController {
     );
     res.status(200).json(booking);
   };
+
+  /**
+   * PUT /api/bookings/:id/pickup
+   * Requires STAFF or ADMIN role (enforced by staffOrAdminMiddleware on the route).
+   * Transitions the booking from UPCOMING to ACTIVE.
+   */
+  pickup = async (req: AuthenticatedRequest, res: Response) => {
+    const booking = await this.bookingService.pickupBooking(Number(req.params.id));
+    res.status(200).json(booking);
+  };
+
+  /**
+   * PUT /api/bookings/:id/return
+   * Requires STAFF or ADMIN role (enforced by staffOrAdminMiddleware on the route).
+   * Transitions the booking from ACTIVE to COMPLETED.
+   */
+  return = async (req: AuthenticatedRequest, res: Response) => {
+    const booking = await this.bookingService.returnBooking(Number(req.params.id));
+    res.status(200).json(booking);
+  };
 }
