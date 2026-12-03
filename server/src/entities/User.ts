@@ -9,6 +9,7 @@ import { Booking } from "./Booking";
 
 export enum UserRole {
   USER = "USER",
+  STAFF = "STAFF",
   ADMIN = "ADMIN",
 }
 
