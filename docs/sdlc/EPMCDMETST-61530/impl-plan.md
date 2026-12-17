@@ -4,7 +4,7 @@
 
 | ID | Title | Size | Depends On | Status |
 |---|---|---|---|---|
-| T1 | Add lifecycle identifier and HTTP error helpers | S | — | pending |
+| T1 | Add lifecycle identifier and HTTP error helpers | S | — | done |
 | T2 | Add transactional booking lifecycle service operations | M | T1 | pending |
 | T3 | Update cancellation to use the shared transaction pattern | S | T2 | pending |
 | T4 | Add pickup and return API routes/controller actions | M | T1, T2 | pending |
