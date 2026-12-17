@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import { UserRole } from "../entities/User";
+import { getJwtSecret } from "../config/auth";
 
 export interface AuthTokenPayload {
   id: number;
@@ -11,8 +12,6 @@ export interface AuthTokenPayload {
 export interface AuthenticatedRequest extends Request {
   user?: AuthTokenPayload;
 }
-
-const JWT_SECRET = process.env.JWT_SECRET || "dev-secret";
 
 export function authMiddleware(
   req: AuthenticatedRequest,
@@ -25,8 +24,16 @@ export function authMiddleware(
   }
 
   const token = header.substring("Bearer ".length);
+  let secret: string;
   try {
-    const payload = jwt.verify(token, JWT_SECRET) as AuthTokenPayload;
+    secret = getJwtSecret();
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: "Server authentication configuration is invalid" });
+  }
+
+  try {
+    const payload = jwt.verify(token, secret) as AuthTokenPayload;
     req.user = payload;
     next();
   } catch {

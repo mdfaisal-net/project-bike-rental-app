@@ -4,6 +4,7 @@ import { Repository } from "typeorm";
 import { AppDataSource } from "../config/data-source";
 import { User, UserRole } from "../entities/User";
 import { AppError } from "../errors/AppError";
+import { getJwtSecret } from "../config/auth";
 
 export interface RegisterInput {
   name: string;
@@ -26,7 +27,6 @@ export interface AuthResult {
   };
 }
 
-const JWT_SECRET = process.env.JWT_SECRET || "dev-secret";
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || "8h";
 const SALT_ROUNDS = 10;
 
@@ -97,9 +97,18 @@ export class AuthService {
   }
 
   private buildAuthResult(user: User): AuthResult {
+    let secret: string;
+    try {
+      secret = getJwtSecret();
+    } catch (error) {
+      throw new AppError(
+        error instanceof Error ? error.message : "JWT configuration is invalid",
+        500
+      );
+    }
     const token = jwt.sign(
       { id: user.id, email: user.email, role: user.role },
-      JWT_SECRET,
+      secret,
       { expiresIn: JWT_EXPIRES_IN } as jwt.SignOptions
     );
 
