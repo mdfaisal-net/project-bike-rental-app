@@ -9,6 +9,8 @@ const controller = new BookingController();
 router.use(authMiddleware);
 
 router.post("/", asyncHandler(controller.create));
+router.post("/pickup", asyncHandler(controller.pickup));
+router.post("/return", asyncHandler(controller.returnBooking));
 router.get("/history", asyncHandler(controller.history));
 router.get("/upcoming", asyncHandler(controller.upcoming));
 router.get("/:id", asyncHandler(controller.getById));

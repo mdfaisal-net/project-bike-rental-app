@@ -62,6 +62,18 @@ export class BookingController {
     res.status(200).json(bookings);
   };
 
+  pickup = async (req: AuthenticatedRequest, res: Response) => {
+    const bookingId = normalizeBookingIdentifier(req.body);
+    const booking = await this.bookingService.pickupBooking(bookingId);
+    res.status(200).json(booking);
+  };
+
+  returnBooking = async (req: AuthenticatedRequest, res: Response) => {
+    const bookingId = normalizeBookingIdentifier(req.body);
+    const booking = await this.bookingService.returnBooking(bookingId);
+    res.status(200).json(booking);
+  };
+
   cancel = async (req: AuthenticatedRequest, res: Response) => {
     const booking = await this.bookingService.cancelBooking(
       Number(req.params.id),
