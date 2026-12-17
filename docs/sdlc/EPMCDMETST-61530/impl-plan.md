@@ -6,9 +6,7 @@
 |---|---|---|---|---|
 | T1 | Add lifecycle identifier and HTTP error helpers | S | — | done |
 | T3 | Update cancellation to use the shared transaction pattern | S | T2 | done |
-| T4 | Add pickup and return API routes/controller actions | M | T1, T2 | done |
-| T5 | Add booking lifecycle client methods | S | T4 | done |
-| T6 | Add staff-style pickup/return UI | M | T5 | pending |
+| T6 | Add staff-style pickup/return UI | M | T5 | done |
 | T7 | Refresh booking and bike status views | S | T5, T6 | pending |
 | T8 | Add lifecycle unit and integration tests | M | T2, T3, T4 | pending |
 | T9 | Run build/test verification and document evidence | S | T6, T7, T8 | pending |
