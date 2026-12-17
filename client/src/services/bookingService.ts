@@ -5,6 +5,8 @@ export interface QrPayload {
   bookingId: number;
 }
 
+export const BOOKING_LIFECYCLE_UPDATED_EVENT = "booking-lifecycle-updated";
+
 function identifierBody(
   identifier: number | QrPayload
 ): { bookingId: number } | { qrPayload: QrPayload } {
@@ -44,6 +46,7 @@ export const bookingService = {
       "/bookings/pickup",
       identifierBody(identifier)
     );
+    window.dispatchEvent(new Event(BOOKING_LIFECYCLE_UPDATED_EVENT));
     return data;
   },
 
@@ -52,6 +55,7 @@ export const bookingService = {
       "/bookings/return",
       identifierBody(identifier)
     );
+    window.dispatchEvent(new Event(BOOKING_LIFECYCLE_UPDATED_EVENT));
     return data;
   },
 };
