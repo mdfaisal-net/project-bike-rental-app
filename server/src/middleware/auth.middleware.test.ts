@@ -10,6 +10,17 @@ function responseMock() {
 }
 
 describe("authMiddleware", () => {
+  it("rejects requests without a bearer token", () => {
+    const req = { headers: {} } as any;
+    const res = responseMock() as any;
+    const next = vi.fn();
+
+    authMiddleware(req, res, next);
+
+    expect(res.status).toHaveBeenCalledWith(401);
+    expect(next).not.toHaveBeenCalled();
+  });
+
   it("fails closed with 500 when JWT_SECRET is missing", () => {
     delete process.env.JWT_SECRET;
     const req = { headers: { authorization: "Bearer test" } } as any;
