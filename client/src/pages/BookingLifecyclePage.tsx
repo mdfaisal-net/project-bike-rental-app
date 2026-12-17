@@ -1,4 +1,5 @@
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import { bookingService } from "../services/bookingService";
 import type { QrPayload } from "../services/bookingService";
 import type { Booking } from "../types";

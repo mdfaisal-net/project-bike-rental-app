@@ -12,7 +12,7 @@
 | T6 | Add staff-style pickup/return UI | M | T5 | done |
 | T7 | Refresh booking and bike status views | S | T5, T6 | done |
 | T8 | Add lifecycle unit and integration tests | M | T2, T3, T4 | done |
-| T9 | Run build/test verification and document evidence | S | T6, T7, T8 | pending |
+| T9 | Run build/test verification and document evidence | S | T6, T7, T8 | done |
 
 ## Task Details
 
