@@ -5,8 +5,7 @@
 | ID | Title | Size | Depends On | Status |
 |---|---|---|---|---|
 | T1 | Add lifecycle identifier and HTTP error helpers | S | — | done |
-| T2 | Add transactional booking lifecycle service operations | M | T1 | pending |
-| T3 | Update cancellation to use the shared transaction pattern | S | T2 | pending |
+| T3 | Update cancellation to use the shared transaction pattern | S | T2 | done |
 | T4 | Add pickup and return API routes/controller actions | M | T1, T2 | pending |
 | T5 | Add booking lifecycle client methods | S | T4 | pending |
 | T6 | Add staff-style pickup/return UI | M | T5 | pending |

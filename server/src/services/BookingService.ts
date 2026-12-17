@@ -180,24 +180,57 @@ export class BookingService {
   }
 
   async cancelBooking(bookingId: number, userId: number): Promise<Booking> {
-    const booking = await this.getById(bookingId, userId);
-
-    if (
-      booking.status !== BookingStatus.UPCOMING &&
-      booking.status !== BookingStatus.ACTIVE
-    ) {
-      throw new AppError("Only upcoming or active bookings can be cancelled", 400);
+    if (!Number.isSafeInteger(bookingId) || bookingId <= 0) {
+      throw new AppError("bookingId must be a positive integer", 400);
     }
 
-    booking.status = BookingStatus.CANCELLED;
-    await this.bookingRepository.save(booking);
+    return AppDataSource.transaction(async (manager) => {
+      const bookingRepository = manager.getRepository(Booking);
+      const bikeRepository = manager.getRepository(Bike);
+      const booking = await bookingRepository.findOne({ where: { id: bookingId } });
 
-    const bike = await this.bikeRepository.findOne({ where: { id: booking.bikeId } });
-    if (bike) {
-      bike.status = BikeStatus.AVAILABLE;
-      await this.bikeRepository.save(bike);
-    }
+      if (!booking) {
+        throw new AppError("Booking not found", 404);
+      }
+      if (booking.userId !== userId) {
+        throw new AppError("You do not have access to this booking", 403);
+      }
+      if (
+        booking.status !== BookingStatus.UPCOMING &&
+        booking.status !== BookingStatus.ACTIVE
+      ) {
+        throw new AppError("Only upcoming or active bookings can be cancelled", 409);
+      }
 
-    return booking;
+      const bike = await bikeRepository.findOne({ where: { id: booking.bikeId } });
+      if (!bike) {
+        throw new AppError("Bike not found for booking", 409);
+      }
+      if (bike.status !== BikeStatus.BOOKED) {
+        throw new AppError("Bike is not in the booked state", 409);
+      }
+
+      const bookingResult = await bookingRepository.update(
+        { id: bookingId, status: In([BookingStatus.UPCOMING, BookingStatus.ACTIVE]) },
+        { status: BookingStatus.CANCELLED }
+      );
+      if (bookingResult.affected !== 1) {
+        throw new AppError("Booking status changed concurrently", 409);
+      }
+
+      const bikeResult = await bikeRepository.update(
+        { id: booking.bikeId, status: BikeStatus.BOOKED },
+        { status: BikeStatus.AVAILABLE }
+      );
+      if (bikeResult.affected !== 1) {
+        throw new AppError("Bike status changed concurrently", 409);
+      }
+
+      const updated = await bookingRepository.findOne({ where: { id: bookingId } });
+      if (!updated) {
+        throw new AppError("Booking disappeared during cancellation", 409);
+      }
+      return updated;
+    });
   }
 }
