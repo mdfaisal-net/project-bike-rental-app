@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { bookingService } from "../services/bookingService";
+import { bookingService, BOOKING_LIFECYCLE_UPDATED_EVENT } from "../services/bookingService";
 import type { Booking } from "../types";
 
 export function UpcomingBookingsPage() {
@@ -17,6 +17,8 @@ export function UpcomingBookingsPage() {
 
   useEffect(() => {
     load();
+    window.addEventListener(BOOKING_LIFECYCLE_UPDATED_EVENT, load);
+    return () => window.removeEventListener(BOOKING_LIFECYCLE_UPDATED_EVENT, load);
   }, []);
 
   const handleCancel = async (id: number) => {

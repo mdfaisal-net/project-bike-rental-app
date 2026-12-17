@@ -18,6 +18,7 @@ export function Navbar() {
         <NavLink to="/bikes">Search Bikes</NavLink>
         {user && <NavLink to="/bookings/upcoming">Upcoming</NavLink>}
         {user && <NavLink to="/bookings/history">History</NavLink>}
+        {user && <NavLink to="/bookings/lifecycle">Pickup / Return</NavLink>}
         {user?.role === UserRole.ADMIN && <NavLink to="/admin/bikes">Admin</NavLink>}
         <NavLink to="/faq">FAQ</NavLink>
         <NavLink to="/terms">Terms</NavLink>

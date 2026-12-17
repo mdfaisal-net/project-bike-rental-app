@@ -8,6 +8,7 @@ import { BikeDetailsPage } from "./pages/BikeDetailsPage";
 import { BookingConfirmationPage } from "./pages/BookingConfirmationPage";
 import { BookingHistoryPage } from "./pages/BookingHistoryPage";
 import { UpcomingBookingsPage } from "./pages/UpcomingBookingsPage";
+import { BookingLifecyclePage } from "./pages/BookingLifecyclePage";
 import { AdminBikesPage } from "./pages/AdminBikesPage";
 import { FaqPage } from "./pages/FaqPage";
 import { TermsPage } from "./pages/TermsPage";
@@ -47,6 +48,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <UpcomingBookingsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/bookings/lifecycle"
+            element={
+              <ProtectedRoute>
+                <BookingLifecyclePage />
               </ProtectedRoute>
             }
           />

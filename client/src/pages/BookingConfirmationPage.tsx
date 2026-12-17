@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { bookingService } from "../services/bookingService";
+import { bookingService, BOOKING_LIFECYCLE_UPDATED_EVENT } from "../services/bookingService";
 import type { Booking } from "../types";
 import { QrCodeDisplay } from "../components/QrCodeDisplay";
 
@@ -9,7 +9,10 @@ export function BookingConfirmationPage() {
   const [booking, setBooking] = useState<Booking | null>(null);
 
   useEffect(() => {
-    bookingService.getById(Number(id)).then(setBooking);
+    const load = () => bookingService.getById(Number(id)).then(setBooking);
+    load();
+    window.addEventListener(BOOKING_LIFECYCLE_UPDATED_EVENT, load);
+    return () => window.removeEventListener(BOOKING_LIFECYCLE_UPDATED_EVENT, load);
   }, [id]);
 
   if (!booking) {

@@ -3,8 +3,16 @@ dotenv.config();
 
 import { AppDataSource } from "./config/data-source";
 import { createApp } from "./app";
+import { getJwtSecret } from "./config/auth";
 
 const PORT = process.env.PORT || 4000;
+
+try {
+  getJwtSecret();
+} catch (error) {
+  console.error(error instanceof Error ? error.message : "Invalid JWT configuration");
+  process.exit(1);
+}
 
 AppDataSource.initialize()
   .then(() => {

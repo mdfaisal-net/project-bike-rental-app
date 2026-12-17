@@ -1,6 +1,7 @@
 import { Response } from "express";
 import { BookingService } from "../services/BookingService";
 import { AuthenticatedRequest } from "../middleware/auth.middleware";
+import { normalizeBookingIdentifier } from "../utils/lifecycleIdentifier";
 
 export class BookingController {
   private bookingService: BookingService;
@@ -27,6 +28,18 @@ export class BookingController {
   upcoming = async (req: AuthenticatedRequest, res: Response) => {
     const bookings = await this.bookingService.getUpcoming(req.user!.id);
     res.status(200).json(bookings);
+  };
+
+  pickup = async (req: AuthenticatedRequest, res: Response) => {
+    const bookingId = normalizeBookingIdentifier(req.body);
+    const booking = await this.bookingService.pickupBooking(bookingId);
+    res.status(200).json(booking);
+  };
+
+  returnBooking = async (req: AuthenticatedRequest, res: Response) => {
+    const bookingId = normalizeBookingIdentifier(req.body);
+    const booking = await this.bookingService.returnBooking(bookingId);
+    res.status(200).json(booking);
   };
 
   cancel = async (req: AuthenticatedRequest, res: Response) => {

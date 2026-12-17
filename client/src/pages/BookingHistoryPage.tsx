@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { bookingService } from "../services/bookingService";
+import { bookingService, BOOKING_LIFECYCLE_UPDATED_EVENT } from "../services/bookingService";
 import type { Booking } from "../types";
 
 export function BookingHistoryPage() {
@@ -7,10 +7,16 @@ export function BookingHistoryPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    bookingService
-      .history()
-      .then(setBookings)
-      .finally(() => setLoading(false));
+    const load = () => {
+      setLoading(true);
+      bookingService
+        .history()
+        .then(setBookings)
+        .finally(() => setLoading(false));
+    };
+    load();
+    window.addEventListener(BOOKING_LIFECYCLE_UPDATED_EVENT, load);
+    return () => window.removeEventListener(BOOKING_LIFECYCLE_UPDATED_EVENT, load);
   }, []);
 
   return (
