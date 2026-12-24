@@ -110,4 +110,56 @@ export class BookingService {
 
     return booking;
   }
+
+  private assertValidBookingId(bookingId: number): void {
+    if (!Number.isInteger(bookingId) || bookingId <= 0) {
+      throw new AppError("Invalid booking ID", 400);
+    }
+  }
+
+  async pickupBooking(bookingId: number): Promise<Booking> {
+    this.assertValidBookingId(bookingId);
+
+    const booking = await this.bookingRepository.findOne({ where: { id: bookingId } });
+    if (!booking) {
+      throw new AppError("Booking not found", 404);
+    }
+    if (booking.status !== BookingStatus.UPCOMING) {
+      throw new AppError("Only upcoming bookings can be picked up", 409);
+    }
+
+    booking.status = BookingStatus.ACTIVE;
+    return this.bookingRepository.save(booking);
+  }
+
+  async returnBooking(bookingId: number): Promise<Booking> {
+    this.assertValidBookingId(bookingId);
+
+    return AppDataSource.transaction(async (manager) => {
+      const bookingRepo = manager.getRepository(Booking);
+      const bikeRepo = manager.getRepository(Bike);
+
+      const booking = await bookingRepo.findOne({ where: { id: bookingId } });
+      if (!booking) {
+        throw new AppError("Booking not found", 404);
+      }
+      if (booking.status !== BookingStatus.ACTIVE) {
+        throw new AppError("Only active bookings can be returned", 409);
+      }
+
+      booking.status = BookingStatus.COMPLETED;
+      await bookingRepo.save(booking);
+
+      const bike = await bikeRepo.findOne({ where: { id: booking.bikeId } });
+      if (bike && bike.status === BikeStatus.BOOKED) {
+        bike.status = BikeStatus.AVAILABLE;
+        await bikeRepo.save(bike);
+      }
+      if (bike) {
+        booking.bike = bike;
+      }
+
+      return booking;
+    });
+  }
 }

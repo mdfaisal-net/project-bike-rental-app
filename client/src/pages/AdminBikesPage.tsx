@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { bikeService } from "../services/bikeService";
 import type { BikeInput } from "../services/bikeService";
+import { bookingService, parseBookingIdInput } from "../services/bookingService";
 import { BikeStatus } from "../types";
 import type { Bike } from "../types";
 
@@ -20,8 +21,38 @@ export function AdminBikesPage() {
   const [form, setForm] = useState<BikeInput>(EMPTY_FORM);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [bookingInput, setBookingInput] = useState("");
+  const [lifecycleMsg, setLifecycleMsg] = useState<string | null>(null);
+  const [lifecycleError, setLifecycleError] = useState<string | null>(null);
+  const [lifecycleBusy, setLifecycleBusy] = useState(false);
 
   const load = () => bikeService.search().then(setBikes);
+
+  const handleLifecycle = async (action: "pickup" | "return") => {
+    setLifecycleMsg(null);
+    setLifecycleError(null);
+    const id = parseBookingIdInput(bookingInput);
+    if (!id) {
+      setLifecycleError('Enter a valid booking ID or QR JSON payload (e.g. {"bookingId": 1}).');
+      return;
+    }
+    setLifecycleBusy(true);
+    try {
+      const updated =
+        action === "pickup"
+          ? await bookingService.pickup(id)
+          : await bookingService.returnBike(id);
+      setLifecycleMsg(`Booking #${updated.id} is now ${updated.status}.`);
+      setBookingInput("");
+      if (action === "return") {
+        load();
+      }
+    } catch (err: any) {
+      setLifecycleError(err?.response?.data?.message || `Failed to ${action} booking`);
+    } finally {
+      setLifecycleBusy(false);
+    }
+  };
 
   useEffect(() => {
     load();
@@ -78,6 +109,38 @@ export function AdminBikesPage() {
   return (
     <div className="page">
       <h1>Admin: Manage Bikes</h1>
+
+      <section className="admin-bike-form">
+        <h2>Rental Check-In / Check-Out</h2>
+        {lifecycleError && <p className="form-error">{lifecycleError}</p>}
+        {lifecycleMsg && <p>{lifecycleMsg}</p>}
+        <div className="admin-form-grid">
+          <label>
+            Booking ID or QR Payload
+            <input
+              placeholder='12 or {"bookingId": 12}'
+              value={bookingInput}
+              onChange={(e) => setBookingInput(e.target.value)}
+            />
+          </label>
+        </div>
+        <div className="admin-form-actions">
+          <button
+            type="button"
+            disabled={lifecycleBusy}
+            onClick={() => handleLifecycle("pickup")}
+          >
+            Pickup (Check-In)
+          </button>
+          <button
+            type="button"
+            disabled={lifecycleBusy}
+            onClick={() => handleLifecycle("return")}
+          >
+            Return (Check-Out)
+          </button>
+        </div>
+      </section>
 
       <form className="admin-bike-form" onSubmit={handleSubmit}>
         <h2>{editingId ? `Edit Bike #${editingId}` : "Add New Bike"}</h2>
