@@ -1,5 +1,8 @@
 import { api } from "./api";
 import type { Booking } from "../types";
+import { parseBookingIdInput } from "./bookingId";
+
+export { parseBookingIdInput };
 
 export const bookingService = {
   async create(bikeId: number, hours: number): Promise<Booking> {
@@ -26,4 +29,15 @@ export const bookingService = {
     const { data } = await api.put<Booking>(`/bookings/${id}/cancel`);
     return data;
   },
+
+  async pickup(id: number): Promise<Booking> {
+    const { data } = await api.put<Booking>(`/bookings/${id}/pickup`);
+    return data;
+  },
+
+  async returnBike(id: number): Promise<Booking> {
+    const { data } = await api.put<Booking>(`/bookings/${id}/return`);
+    return data;
+  },
 };
+

@@ -36,4 +36,14 @@ export class BookingController {
     );
     res.status(200).json(booking);
   };
+
+  pickup = async (req: AuthenticatedRequest, res: Response) => {
+    const booking = await this.bookingService.pickupBooking(Number(req.params.id));
+    res.status(200).json(booking);
+  };
+
+  returnBike = async (req: AuthenticatedRequest, res: Response) => {
+    const booking = await this.bookingService.returnBooking(Number(req.params.id));
+    res.status(200).json(booking);
+  };
 }
